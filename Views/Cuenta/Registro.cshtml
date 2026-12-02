@@ -1,0 +1,53 @@
+@model Restaurante.Models.RegistroViewModel
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<div class="auth-wrapper">
+    <div class="card auth-card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+            <div class="text-center mb-4">
+                <div class="auth-badge mb-2">Restaurante</div>
+                <h1 class="h3 fw-bold mb-1">Crear cuenta</h1>
+                <p class="text-muted small mb-0">Regístrate para poder ingresar al sistema</p>
+            </div>
+
+            <form asp-action="Registro" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NombreUsuario" class="form-label fw-semibold"></label>
+                    <input asp-for="NombreUsuario" class="form-control" placeholder="Elige un usuario" autocomplete="username" />
+                    <span asp-validation-for="NombreUsuario" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Clave" class="form-label fw-semibold"></label>
+                    <input asp-for="Clave" class="form-control" placeholder="Mínimo 4 caracteres" autocomplete="new-password" />
+                    <span asp-validation-for="Clave" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="ConfirmarClave" class="form-label fw-semibold"></label>
+                    <input asp-for="ConfirmarClave" class="form-control" placeholder="Repite tu contraseña" autocomplete="new-password" />
+                    <span asp-validation-for="ConfirmarClave" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                    Registrarme
+                </button>
+            </form>
+
+            <hr class="my-4" />
+
+            <p class="text-center small text-muted mb-0">
+                ¿Ya tienes cuenta?
+                <a asp-action="Login" class="fw-semibold text-decoration-none">Inicia sesión</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

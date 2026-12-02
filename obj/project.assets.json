@@ -3691,11 +3691,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/cristian/Documentos/ProyectoC#/Gym/Gym.csproj",
-      "projectName": "Gym",
-      "projectPath": "/home/cristian/Documentos/ProyectoC#/Gym/Gym.csproj",
+      "projectUniqueName": "/home/cristian/Documentos/Restaurante/Restaurante.csproj",
+      "projectName": "Restaurante",
+      "projectPath": "/home/cristian/Documentos/Restaurante/Restaurante.csproj",
       "packagesPath": "/home/cristian/.nuget/packages/",
-      "outputPath": "/home/cristian/Documentos/ProyectoC#/Gym/obj/",
+      "outputPath": "/home/cristian/Documentos/Restaurante/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/cristian/.nuget/NuGet/NuGet.Config"

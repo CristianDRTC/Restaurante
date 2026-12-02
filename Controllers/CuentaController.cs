@@ -123,6 +123,7 @@ public class CuentaController : Controller
     public async Task<IActionResult> CerrarSesion()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        TempData["Ok"] = "Sesión cerrada correctamente.";
         return RedirectToAction(nameof(Login));
     }
 }

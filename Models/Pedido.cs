@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Gym.Models;
+namespace Restaurante.Models;
 
 [Table("Pedido")]
 public class Pedido

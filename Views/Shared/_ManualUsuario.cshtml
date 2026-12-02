@@ -1,0 +1,41 @@
+<!-- Botón fijo en la esquina inferior derecha para abrir el Manual de Usuario -->
+<button type="button"
+        class="btn btn-dark manual-btn shadow"
+        data-bs-toggle="modal"
+        data-bs-target="#manualUsuarioModal">
+    ? Manual de usuario
+</button>
+
+<!-- Ventana emergente con la guía rápida -->
+<div class="modal fade" id="manualUsuarioModal" tabindex="-1" aria-labelledby="manualUsuarioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title" id="manualUsuarioLabel">Manual de Usuario - Restaurante</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <h6 class="fw-bold">1. Registro de usuario</h6>
+                <p class="small text-muted">
+                    Si aún no tienes acceso, haz clic en <strong>Regístrate aquí</strong> en la pantalla de inicio de sesión.
+                    Escribe un nombre de usuario único y una contraseña (mínimo 4 caracteres).
+                </p>
+
+                <h6 class="fw-bold">2. Inicio de sesión</h6>
+                <p class="small text-muted">
+                    Ingresa tu usuario y contraseña en la pantalla principal. Nadie puede entrar a las páginas del sistema
+                    (como Inicio o Clientes) sin haber iniciado sesión primero.
+                </p>
+
+                <h6 class="fw-bold">3. Navegación y cierre de sesión</h6>
+                <p class="small text-muted mb-0">
+                    Una vez dentro, verás el menú superior con las secciones disponibles y tu nombre de usuario.
+                    Cuando termines, usa el botón <strong>Cerrar sesión</strong> para proteger tu cuenta.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>

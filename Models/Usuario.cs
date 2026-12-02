@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 
-namespace Gym.Models;
+namespace Restaurante.Models;
 
 [Table("Usuario")]
 [Index("NombreUsuario", Name = "UX_Usuario_NombreUsuario", IsUnique = true)]

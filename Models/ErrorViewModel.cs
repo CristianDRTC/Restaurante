@@ -1,4 +1,4 @@
-namespace Gym.Models;
+namespace Restaurante.Models;
 
 public class ErrorViewModel
 {

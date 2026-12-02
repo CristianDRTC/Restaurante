@@ -2,8 +2,13 @@
     ViewData["Title"] = "Restaurante";
 }
 
-<div class="text-center">
+<div class="text-center py-5">
     <h1 class="display-4">Restaurante</h1>
-    <p>Administra clientes y organiza la operación del restaurante.</p>
-    <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ver clientes</a>
+    <p class="text-muted">Administra clientes y organiza la operación del restaurante.</p>
+    <div class="d-flex justify-content-center gap-2 mt-3">
+        <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ver clientes</a>
+        <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="m-0">
+            <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+        </form>
+    </div>
 </div>

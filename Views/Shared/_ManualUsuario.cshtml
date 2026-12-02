@@ -1,41 +1,149 @@
-<!-- Botón fijo en la esquina inferior derecha para abrir el Manual de Usuario -->
+<!-- Botón flotante en la esquina inferior derecha -->
 <button type="button"
-        class="btn btn-dark manual-btn shadow"
-        data-bs-toggle="modal"
-        data-bs-target="#manualUsuarioModal">
-    ? Manual de usuario
+        id="abrirManualBtn"
+        onclick="abrirManual()"
+        class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-[#1c1613] hover:bg-amber-800 text-amber-50 border border-amber-500/35 shadow-[0_12px_30px_-8px_rgba(0,0,0,0.65)] text-sm font-semibold transition active:scale-95 cursor-pointer">
+    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+        </svg>
+    </span>
+    <span>Manual de usuario</span>
 </button>
 
-<!-- Ventana emergente con la guía rápida -->
-<div class="modal fade" id="manualUsuarioModal" tabindex="-1" aria-labelledby="manualUsuarioLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content border-0 shadow">
-            <div class="modal-header bg-dark text-white">
-                <h5 class="modal-title" id="manualUsuarioLabel">Manual de Usuario - Restaurante</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+<!-- Modal interactivo del Manual de Usuario -->
+<div id="manualUsuarioModal"
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
+     onclick="if (event.target === this) cerrarManual()">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#faf7f2] text-stone-800 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] border border-stone-300/80 overflow-hidden">
+        <!-- Encabezado -->
+        <div class="flex items-center justify-between px-6 py-4 bg-[#1c1613] text-amber-50 border-b border-stone-800">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                </div>
+                <div>
+                    <h5 class="text-base font-bold m-0 text-white">Manual de Usuario — Restaurante</h5>
+                    <p class="text-xs text-stone-400 m-0">Guía rápida de acceso, clientes y seguridad</p>
+                </div>
             </div>
-            <div class="modal-body">
-                <h6 class="fw-bold">1. Registro de usuario</h6>
-                <p class="small text-muted">
-                    Si aún no tienes acceso, haz clic en <strong>Regístrate aquí</strong> en la pantalla de inicio de sesión.
-                    Escribe un nombre de usuario único y una contraseña (mínimo 4 caracteres).
-                </p>
+            <button type="button"
+                    onclick="cerrarManual()"
+                    class="w-8 h-8 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 flex items-center justify-center text-xl leading-none transition cursor-pointer"
+                    aria-label="Cerrar manual">
+                &times;
+            </button>
+        </div>
 
-                <h6 class="fw-bold">2. Inicio de sesión</h6>
-                <p class="small text-muted">
-                    Ingresa tu usuario y contraseña en la pantalla principal. Nadie puede entrar a las páginas del sistema
-                    (como Inicio o Clientes) sin haber iniciado sesión primero.
-                </p>
+        <!-- Pestañas de navegación -->
+        <div class="flex gap-1 px-6 pt-4 bg-[#f3ede4] border-b border-stone-200">
+            <button type="button" data-manual-tab="acceso" onclick="cambiarTabManual('acceso')"
+                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-amber-700 text-amber-800 bg-[#faf7f2] transition cursor-pointer">
+                1. Acceso y Registro
+            </button>
+            <button type="button" data-manual-tab="clientes" onclick="cambiarTabManual('clientes')"
+                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition cursor-pointer">
+                2. Clientes
+            </button>
+            <button type="button" data-manual-tab="seguridad" onclick="cambiarTabManual('seguridad')"
+                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition cursor-pointer">
+                3. Seguridad y Sesión
+            </button>
+        </div>
 
-                <h6 class="fw-bold">3. Navegación y cierre de sesión</h6>
-                <p class="small text-muted mb-0">
-                    Una vez dentro, verás el menú superior con las secciones disponibles y tu nombre de usuario.
-                    Cuando termines, usa el botón <strong>Cerrar sesión</strong> para proteger tu cuenta.
-                </p>
+        <!-- Contenido de pestañas -->
+        <div class="p-6 space-y-4 text-sm max-h-[60vh] overflow-y-auto">
+            <!-- Tab 1: Acceso y Registro -->
+            <div id="tab-acceso" class="manual-panel space-y-3">
+                <div class="p-4 rounded-xl bg-white border border-stone-200 flex gap-3.5">
+                    <div class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">1</div>
+                    <div>
+                        <h6 class="font-bold text-stone-900 mb-1">Crear una cuenta nueva</h6>
+                        <p class="text-stone-600 m-0 leading-relaxed">
+                            En la pantalla principal de inicio de sesión, haz clic en <strong>Regístrate aquí</strong>.
+                            Elige un usuario único (mínimo 3 caracteres) y una contraseña (mínimo 4 caracteres).
+                        </p>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200 flex gap-3.5">
+                    <div class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">2</div>
+                    <div>
+                        <h6 class="font-bold text-stone-900 mb-1">Iniciar sesión</h6>
+                        <p class="text-stone-600 m-0 leading-relaxed">
+                            Ingresa tu usuario y contraseña. Puedes usar el ícono del ojo para revisar lo que escribiste antes de pulsar <strong>Entrar al sistema</strong>.
+                        </p>
+                    </div>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Entendido</button>
+
+            <!-- Tab 2: Clientes -->
+            <div id="tab-clientes" class="manual-panel hidden space-y-3">
+                <div class="p-4 rounded-xl bg-white border border-stone-200">
+                    <h6 class="font-bold text-stone-900 mb-1">Consultar y buscar clientes</h6>
+                    <p class="text-stone-600 m-0 leading-relaxed">
+                        Una vez dentro, entra a <strong>Clientes</strong> en la barra superior. Puedes filtrar por número de documento o nombre usando el buscador.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200">
+                    <h6 class="font-bold text-stone-900 mb-1">Registrar, editar y activar/desactivar</h6>
+                    <p class="text-stone-600 m-0 leading-relaxed">
+                        Usa <strong>Nuevo cliente</strong> para agregar comensales, <strong>Editar</strong> para corregir datos y el botón de estado para activar o desactivar un cliente sin perder su historial.
+                    </p>
+                </div>
             </div>
+
+            <!-- Tab 3: Seguridad y Sesión -->
+            <div id="tab-seguridad" class="manual-panel hidden space-y-3">
+                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                    <h6 class="font-bold text-amber-950 mb-1">Protección automática de rutas</h6>
+                    <p class="text-amber-900/80 m-0 leading-relaxed">
+                        Ninguna persona puede entrar a <strong>Inicio</strong> o <strong>Clientes</strong> escribiendo la dirección directa sin haber iniciado sesión primero; el sistema redirige automáticamente al Login.
+                    </p>
+                </div>
+                <div class="p-4 rounded-xl bg-white border border-stone-200">
+                    <h6 class="font-bold text-stone-900 mb-1">Cómo cerrar sesión</h6>
+                    <p class="text-stone-600 m-0 leading-relaxed">
+                        Al terminar tu turno, haz clic en el botón rojo <strong>Cerrar sesión</strong> en la esquina superior derecha. Tu sesión se cerrará de inmediato y volverás al Login.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pie del modal -->
+        <div class="px-6 py-3.5 bg-[#f3ede4] border-t border-stone-200 flex items-center justify-between">
+            <span class="text-xs text-stone-500">Presiona <kbd class="px-1.5 py-0.5 rounded bg-white border border-stone-300 text-stone-700 font-semibold">Esc</kbd> para cerrar</span>
+            <button type="button"
+                    onclick="cerrarManual()"
+                    class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition cursor-pointer">
+                Entendido
+            </button>
         </div>
     </div>
 </div>
+
+<script>
+    function abrirManual() {
+        document.getElementById('manualUsuarioModal').classList.remove('hidden');
+    }
+    function cerrarManual() {
+        document.getElementById('manualUsuarioModal').classList.add('hidden');
+    }
+    function cambiarTabManual(tabId) {
+        document.querySelectorAll('.manual-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + tabId)?.classList.remove('hidden');
+
+        document.querySelectorAll('.manual-tab').forEach(t => {
+            const activo = t.dataset.manualTab === tabId;
+            t.classList.toggle('border-amber-700', activo);
+            t.classList.toggle('text-amber-800', activo);
+            t.classList.toggle('bg-[#faf7f2]', activo);
+            t.classList.toggle('border-transparent', !activo);
+            t.classList.toggle('text-stone-500', !activo);
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') cerrarManual();
+    });
+</script>

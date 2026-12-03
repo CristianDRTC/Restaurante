@@ -1,0 +1,263 @@
+@model Restaurante.Models.RestaurantePanelViewModel
+@{
+    ViewData["Title"] = "Panel de Administrador";
+    var disponibles = Model.Mesas.Count(m => m.Estado == "Disponible");
+    var reservadas = Model.Mesas.Count(m => m.Estado == "Reservada");
+    var ocupadas = Model.Mesas.Count(m => m.Estado == "Ocupada");
+}
+
+<div class="space-y-8 animate-enter">
+    <!-- Encabezado Admin -->
+    <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="font-display text-3xl font-bold text-stone-900 tracking-tight">Panel de Administrador</h1>
+            <p class="text-sm text-stone-500 mt-1">Control de mesas, reservas, usuarios y clientes del restaurante.</p>
+        </div>
+        <a asp-controller="Clientes" asp-action="Index"
+           class="px-4 py-2 rounded-xl bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 text-sm font-semibold transition self-start sm:self-auto">
+            Gestionar clientes (@Model.TotalClientes)
+        </a>
+    </section>
+
+    @if (TempData["Ok"] is string ok)
+    {
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm font-medium text-emerald-900">
+            @ok
+        </div>
+    }
+    @if (TempData["Error"] is string err)
+    {
+        <div class="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm font-medium text-red-800">
+            @err
+        </div>
+    }
+
+    <!-- Resumen rápido -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white border border-stone-200 p-4">
+            <span class="text-xs font-medium text-stone-500">Mesas disponibles</span>
+            <p class="text-2xl font-bold text-emerald-700 mt-1 tabular-nums">@disponibles</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-stone-200 p-4">
+            <span class="text-xs font-medium text-stone-500">Mesas reservadas</span>
+            <p class="text-2xl font-bold text-amber-700 mt-1 tabular-nums">@reservadas</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-stone-200 p-4">
+            <span class="text-xs font-medium text-stone-500">Mesas ocupadas</span>
+            <p class="text-2xl font-bold text-stone-800 mt-1 tabular-nums">@ocupadas</p>
+        </div>
+        <div class="rounded-2xl bg-[#1c1613] text-stone-100 p-4">
+            <span class="text-xs font-medium text-stone-400">Horario de servicio</span>
+            <p class="text-sm font-semibold text-amber-300 mt-1.5">
+                @(Model.EstaAbierto ? "Abierto (09:00 - 22:00)" : "Cerrado")
+            </p>
+        </div>
+    </section>
+
+    <section class="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+        <div class="flex flex-col gap-1 border-b border-stone-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div>
+                <h2 class="font-display text-xl font-bold text-stone-900">Reservas</h2>
+                <p class="mt-1 text-sm text-stone-600">Confirma una reserva para registrar oficialmente al cliente.</p>
+            </div>
+            <span class="text-sm font-medium text-stone-600">@Model.Reservas.Count reserva@(Model.Reservas.Count == 1 ? "" : "s")</span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[980px] text-left text-sm">
+                <thead class="bg-stone-100 text-xs font-semibold uppercase text-stone-600">
+                    <tr>
+                        <th class="px-5 py-3">Cliente</th>
+                        <th class="px-5 py-3">Contacto</th>
+                        <th class="px-5 py-3">Reserva</th>
+                        <th class="px-5 py-3">Personas</th>
+                        <th class="px-5 py-3">Estado</th>
+                        <th class="px-5 py-3 text-right">Control</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200">
+                    @if (Model.Reservas.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="px-5 py-10 text-center">
+                                <p class="font-semibold text-stone-800">Todavía no hay reservas</p>
+                                <p class="mt-1 text-sm text-stone-600">Las solicitudes aparecerán aquí cuando un cliente reserve una mesa.</p>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var reserva in Model.Reservas)
+                        {
+                            var estadoClase = reserva.Estado switch
+                            {
+                                "Completada" => "bg-emerald-100 text-emerald-900",
+                                "Cancelada" => "bg-red-100 text-red-900",
+                                "Confirmada" => "bg-sky-100 text-sky-900",
+                                _ => "bg-amber-100 text-amber-900"
+                            };
+
+                            <tr class="align-top hover:bg-stone-50">
+                                <td class="px-5 py-4">
+                                    <p class="font-semibold text-stone-900">@reserva.Nombres @reserva.Apellidos</p>
+                                    <p class="mt-0.5 text-xs text-stone-600">Documento: @(string.IsNullOrWhiteSpace(reserva.Documento) ? "No registrado" : reserva.Documento)</p>
+                                    @if (reserva.IdCliente is not null)
+                                    {
+                                        <p class="mt-1 text-xs font-medium text-emerald-800">Cliente registrado</p>
+                                    }
+                                </td>
+                                <td class="px-5 py-4 text-stone-700">
+                                    <p>@reserva.Telefono</p>
+                                    @if (!string.IsNullOrWhiteSpace(reserva.Correo))
+                                    {
+                                        <p class="mt-0.5 text-xs text-stone-600">@reserva.Correo</p>
+                                    }
+                                </td>
+                                <td class="px-5 py-4 text-stone-700">
+                                    <p class="font-medium text-stone-900">Mesa @reserva.Mesa.Numero</p>
+                                    <p class="mt-0.5">@reserva.Fecha.ToString("dd/MM/yyyy") · @reserva.Hora.ToString(@"hh\:mm")</p>
+                                    @if (!string.IsNullOrWhiteSpace(reserva.Nota))
+                                    {
+                                        <p class="mt-1 max-w-xs text-xs text-stone-600">@reserva.Nota</p>
+                                    }
+                                </td>
+                                <td class="px-5 py-4 tabular-nums text-stone-700">@reserva.Personas</td>
+                                <td class="px-5 py-4">
+                                    <span class="inline-flex rounded-full px-2.5 py-1 text-xs font-semibold @estadoClase">@reserva.Estado</span>
+                                </td>
+                                <td class="px-5 py-4">
+                                    @if (reserva.Estado != "Completada" && reserva.Estado != "Cancelada")
+                                    {
+                                        <form asp-action="CambiarEstadoReserva" method="post" class="flex justify-end gap-2">
+                                            <input type="hidden" name="idReserva" value="@reserva.IdReserva" />
+                                            <select name="estado" aria-label="Nuevo estado de reserva"
+                                                    class="min-w-32 rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs text-stone-800 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20">
+                                                <option value="Pendiente" selected="@(reserva.Estado == "Pendiente")">Pendiente</option>
+                                                <option value="Confirmada" selected="@(reserva.Estado == "Confirmada")">Confirmada</option>
+                                                <option value="Completada">Completada</option>
+                                                <option value="Cancelada">Cancelada</option>
+                                            </select>
+                                            <button type="submit" class="rounded-lg bg-stone-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-stone-700">Guardar</button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <p class="text-right text-xs text-stone-600">Sin acciones</p>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Gestión de Mesas y Reservas -->
+    <section class="rounded-2xl bg-white border border-stone-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <h2 class="font-display text-xl font-bold text-stone-900">Control de Mesas y Ocupación</h2>
+
+            <form asp-action="CrearMesa" method="post" class="flex flex-wrap items-center gap-2 m-0">
+                <input type="number" name="numero" min="1" required placeholder="N° Mesa"
+                       class="w-24 px-3 py-1.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600/25" />
+                <input type="number" name="capacidad" min="1" required placeholder="Personas"
+                       class="w-24 px-3 py-1.5 rounded-lg border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600/25" />
+                <button type="submit"
+                        class="px-3.5 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition cursor-pointer">
+                    + Agregar mesa
+                </button>
+            </form>
+        </div>
+
+        <div class="divide-y divide-stone-200">
+            @foreach (var mesa in Model.Mesas)
+            {
+                var badgeClass = mesa.Estado switch
+                {
+                    "Disponible" => "bg-emerald-100 text-emerald-800",
+                    "Reservada" => "bg-amber-100 text-amber-800",
+                    _ => "bg-stone-200 text-stone-800"
+                };
+
+                <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="font-display text-lg font-bold text-stone-900">Mesa @mesa.Numero</span>
+                        <span class="text-sm text-stone-500">(@mesa.Capacidad personas)</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold @badgeClass">@mesa.Estado</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        @foreach (var estado in new[] { "Disponible", "Reservada", "Ocupada" })
+                        {
+                            var esActual = mesa.Estado == estado;
+                            <form asp-action="CambiarEstadoMesa" method="post" class="m-0">
+                                <input type="hidden" name="idMesa" value="@mesa.IdMesa" />
+                                <input type="hidden" name="estado" value="@estado" />
+                                <button type="submit"
+                                        disabled="@esActual"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition @(esActual ? "bg-stone-900 text-white border-stone-900 cursor-default" : "bg-white text-stone-700 border-stone-300 hover:bg-stone-50 cursor-pointer")">
+                                    @estado
+                                </button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- Gestión de Usuarios -->
+    <section class="rounded-2xl bg-white border border-stone-200 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-stone-900">Gestión de Usuarios</h2>
+            <span class="text-xs font-medium text-stone-500">@Model.Usuarios.Count registrados</span>
+        </div>
+
+        <div class="divide-y divide-stone-200">
+            @foreach (var usuario in Model.Usuarios)
+            {
+                var esMismo = User.Identity?.Name == usuario.NombreUsuario;
+                var nuevoRol = usuario.Rol == "Admin" ? "Usuario" : "Admin";
+
+                <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="font-semibold text-stone-900">@usuario.NombreUsuario</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold @(usuario.Rol == "Admin" ? "bg-amber-100 text-amber-800" : "bg-stone-100 text-stone-700")">
+                            @usuario.Rol
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold @(usuario.Activo ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700")">
+                            @(usuario.Activo ? "Activo" : "Inactivo")
+                        </span>
+                    </div>
+
+                    @if (!esMismo)
+                    {
+                        <div class="flex flex-wrap items-center gap-2">
+                            <form asp-action="CambiarRolUsuario" method="post" class="m-0">
+                                <input type="hidden" name="idUsuario" value="@usuario.IdUsuario" />
+                                <input type="hidden" name="rol" value="@nuevoRol" />
+                                <button type="submit"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-white hover:bg-stone-50 text-stone-700 transition cursor-pointer">
+                                    Pasar a @nuevoRol
+                                </button>
+                            </form>
+
+                            <form asp-action="CambiarEstadoUsuario" method="post" class="m-0">
+                                <input type="hidden" name="idUsuario" value="@usuario.IdUsuario" />
+                                <button type="submit"
+                                        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer @(usuario.Activo ? "border-red-200 text-red-700 bg-red-50 hover:bg-red-100" : "border-emerald-200 text-emerald-700 bg-emerald-50 hover:bg-emerald-100")">
+                                    @(usuario.Activo ? "Desactivar" : "Activar")
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <span class="text-xs text-stone-400 italic">Tu cuenta actual</span>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+</div>

@@ -1,0 +1,67 @@
+@{
+    var esAdminFooter = User.IsInRole("Admin");
+}
+<footer class="border-t border-stone-800/80 bg-[#120d0b]/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-3">
+
+        <div>
+            <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v2m0 0a7 7 0 00-7 7h14a7 7 0 00-7-7zm-9 9h18M5 19h14" />
+                    </svg>
+                </span>
+                <span class="font-display text-lg font-bold text-amber-50">Restaurante</span>
+            </div>
+            <p class="text-sm text-stone-400 mt-3 leading-relaxed max-w-xs">
+                Cocina a la brasa, ingredientes de la región y mesas para compartir.
+            </p>
+        </div>
+
+        <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Horarios</h3>
+            <ul class="mt-3 space-y-2 text-sm text-stone-300">
+                <li class="flex justify-between gap-4">
+                    <span>Todos los días</span>
+                    <span class="text-amber-100 tabular-nums">09:00 – 22:00</span>
+                </li>
+            </ul>
+        </div>
+
+        <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-400">Accesos</h3>
+            <ul class="mt-3 space-y-2 text-sm">
+                <li>
+                    <a asp-controller="Home" asp-action="Index" class="text-stone-300 hover:text-amber-200 transition">
+                        Inicio y reservas
+                    </a>
+                </li>
+                @if (esAdminFooter)
+                {
+                    <li>
+                        <a asp-controller="Admin" asp-action="Index" class="text-stone-300 hover:text-amber-200 transition">
+                            Panel de administrador
+                        </a>
+                    </li>
+                    <li>
+                        <a asp-controller="Clientes" asp-action="Index" class="text-stone-300 hover:text-amber-200 transition">
+                            Clientes
+                        </a>
+                    </li>
+                }
+                <li>
+                    <button type="button" onclick="abrirManual()" class="text-stone-300 hover:text-amber-200 transition cursor-pointer">
+                        Manual de usuario
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="border-t border-stone-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+            <span>© @DateTime.Now.Year Restaurante. Hecho para compartir.</span>
+            <span>Sistema de reservas y gestión</span>
+        </div>
+    </div>
+</footer>

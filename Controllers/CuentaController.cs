@@ -13,20 +13,27 @@ namespace Restaurante.Controllers;
 public class CuentaController : Controller
 {
     private readonly RestauranteContext _context;
+    private readonly IConfiguration _config;
     private readonly PasswordHasher<Usuario> _hasher = new();
 
-    public CuentaController(RestauranteContext context)
+    public CuentaController(RestauranteContext context, IConfiguration config)
     {
         _context = context;
+        _config = config;
     }
+
+    // Código que se pide para crear una cuenta de administrador.
+    // Se puede cambiar en appsettings.json -> Admin:ClaveRegistro.
+    private string ClaveAdmin => _config["Admin:ClaveRegistro"] ?? "Admin2026";
 
     // GET: /Cuenta/Login
     [AllowAnonymous]
     public IActionResult Login()
     {
-        // Si ya inició sesión, lo enviamos al inicio
         if (User.Identity?.IsAuthenticated == true)
-            return RedirectToAction("Index", "Home");
+            return User.IsInRole("Admin")
+                ? RedirectToAction("Index", "Admin")
+                : RedirectToAction("Index", "Home");
 
         return View(new LoginViewModel());
     }
@@ -41,8 +48,14 @@ public class CuentaController : Controller
             return View(model);
 
         var nombre = model.NombreUsuario.Trim();
-        var usuario = await _context.Usuarios
-            .FirstOrDefaultAsync(u => u.NombreUsuario == nombre);
+
+        // El procedimiento almacenado busca el usuario por su nombre.
+        var usuarios = await _context.Usuarios
+            .FromSqlRaw("EXEC dbo.sp_Usuarios_ObtenerPorNombre @NombreUsuario = {0}", nombre)
+            .AsNoTracking()
+            .ToListAsync();
+
+        var usuario = usuarios.FirstOrDefault();
 
         if (usuario is null || !usuario.Activo)
         {
@@ -57,7 +70,7 @@ public class CuentaController : Controller
             return View(model);
         }
 
-        // Guardamos los datos básicos del usuario en la cookie de sesión
+        // Guardamos los datos básicos del usuario en la cookie de sesión.
         var claims = new List<Claim>
         {
             new(ClaimTypes.NameIdentifier, usuario.IdUsuario.ToString()),
@@ -70,7 +83,9 @@ public class CuentaController : Controller
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
 
-        return RedirectToAction("Index", "Home");
+        return usuario.Rol == "Admin"
+            ? RedirectToAction("Index", "Admin")
+            : RedirectToAction("Index", "Home");
     }
 
     // GET: /Cuenta/Registro
@@ -78,7 +93,9 @@ public class CuentaController : Controller
     public IActionResult Registro()
     {
         if (User.Identity?.IsAuthenticated == true)
-            return RedirectToAction("Index", "Home");
+            return User.IsInRole("Admin")
+                ? RedirectToAction("Index", "Admin")
+                : RedirectToAction("Index", "Home");
 
         return View(new RegistroViewModel());
     }
@@ -93,25 +110,61 @@ public class CuentaController : Controller
             return View(model);
 
         var nombre = model.NombreUsuario.Trim();
-        var yaExiste = await _context.Usuarios.AnyAsync(u => u.NombreUsuario == nombre);
-        if (yaExiste)
+
+        // 1. Verificamos si el nombre de usuario ya existe (procedimiento almacenado).
+        var existe = await _context.ResultadosExiste
+            .FromSqlRaw("EXEC dbo.sp_Usuarios_Existe @NombreUsuario = {0}", nombre)
+            .ToListAsync();
+
+        if (existe.FirstOrDefault()?.Existe == true)
         {
             ModelState.AddModelError(nameof(model.NombreUsuario), "Ese nombre de usuario ya está en uso.");
             return View(model);
         }
 
+        var rolPermitido = model.Rol == "Admin" ? "Admin" : "Usuario";
+
+        // 2. Verificación especial para crear una cuenta de administrador.
+        if (rolPermitido == "Admin")
+        {
+            if (model.CodigoAdmin != ClaveAdmin)
+            {
+                ModelState.AddModelError(nameof(model.CodigoAdmin), "El código de administrador es incorrecto.");
+                return View(model);
+            }
+
+            if (model.Clave.Length < 8 ||
+                !model.Clave.Any(char.IsUpper) ||
+                !model.Clave.Any(char.IsDigit))
+            {
+                ModelState.AddModelError(nameof(model.Clave),
+                    "Para ser administrador, la contraseña debe tener al menos 8 caracteres, una mayúscula y un número.");
+                return View(model);
+            }
+        }
+
         var nuevoUsuario = new Usuario
         {
             NombreUsuario = nombre,
-            Rol = "Usuario",
+            Rol = rolPermitido,
             Activo = true
         };
 
-        // Encriptamos la contraseña antes de guardarla en la base de datos
+        // Encriptamos la contraseña antes de guardarla.
         nuevoUsuario.Clave = _hasher.HashPassword(nuevoUsuario, model.Clave);
 
-        _context.Usuarios.Add(nuevoUsuario);
-        await _context.SaveChangesAsync();
+        // 3. Creamos el usuario con el procedimiento almacenado.
+        var resultado = await _context.ResultadosOperacion
+            .FromSqlRaw("EXEC dbo.sp_Usuarios_Crear @NombreUsuario = {0}, @Clave = {1}, @Rol = {2}",
+                nombre, nuevoUsuario.Clave, rolPermitido)
+            .ToListAsync();
+
+        var operacion = resultado.FirstOrDefault();
+        if (operacion is null || !operacion.Exito)
+        {
+            ModelState.AddModelError(string.Empty, operacion?.Mensaje ?? "No se pudo crear la cuenta.");
+            return View(model);
+        }
 
         TempData["Ok"] = "Cuenta creada correctamente. Ahora puedes iniciar sesión.";
         return RedirectToAction(nameof(Login));

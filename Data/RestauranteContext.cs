@@ -20,6 +20,13 @@ public class RestauranteContext : DbContext
     public DbSet<DetallePedido> DetallesPedido => Set<DetallePedido>();
     public DbSet<Pago> Pagos => Set<Pago>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Reserva> Reservas => Set<Reserva>();
+
+    // Estos DbSet no son tablas: reciben el resultado de los procedimientos almacenados.
+    public DbSet<ResultadoOperacion> ResultadosOperacion => Set<ResultadoOperacion>();
+    public DbSet<ResultadoExiste> ResultadosExiste => Set<ResultadoExiste>();
+    public DbSet<ResultadoConteo> ResultadosConteo => Set<ResultadoConteo>();
+    public DbSet<UsuarioResumen> UsuariosResumen => Set<UsuarioResumen>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -85,5 +92,24 @@ public class RestauranteContext : DbContext
             entity.HasIndex(e => e.NombreUsuario).IsUnique();
             entity.Property(e => e.Activo).HasDefaultValue(true);
         });
+
+        modelBuilder.Entity<Reserva>(entity =>
+        {
+            entity.Property(e => e.Estado).HasDefaultValue("Pendiente");
+            entity.Property(e => e.FechaCreacion).HasDefaultValueSql("(SYSDATETIME())");
+            entity.HasIndex(e => new { e.IdMesa, e.Fecha, e.Hora })
+                .HasDatabaseName("IX_Reserva_Mesa_Fecha_Hora");
+            entity.HasOne(e => e.Mesa).WithMany()
+                .HasForeignKey(e => e.IdMesa).OnDelete(DeleteBehavior.Restrict);
+            entity.HasOne(e => e.Cliente).WithMany()
+                .HasForeignKey(e => e.IdCliente).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        // Clases sin llave primaria: solo sirven para leer resultados de procedimientos almacenados.
+        // ToView(null) evita que EF intente crear una tabla para ellas.
+        modelBuilder.Entity<ResultadoOperacion>().HasNoKey().ToView(null);
+        modelBuilder.Entity<ResultadoExiste>().HasNoKey().ToView(null);
+        modelBuilder.Entity<ResultadoConteo>().HasNoKey().ToView(null);
+        modelBuilder.Entity<UsuarioResumen>().HasNoKey().ToView(null);
     }
 }

@@ -8,7 +8,7 @@
 <div class="relative z-10 min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="animate-enter w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-2xl overflow-hidden shadow-[0_24px_60px_-15px_rgba(0,0,0,0.75)] border border-stone-800/80 bg-[#faf7f2]">
 
-        <!-- Panel izquierdo: Identidad del restaurante -->
+        <!-- Panel izquierdo: identidad y beneficios -->
         <div class="hidden md:flex md:col-span-5 flex-col justify-between p-9 bg-[#1c1613] text-stone-100 border-r border-stone-800/80">
             <div>
                 <div class="flex items-center gap-3">
@@ -24,8 +24,35 @@
                     Únete al equipo.
                 </h2>
                 <p class="mt-3 text-sm leading-relaxed text-stone-400">
-                    Crea tu acceso personal en segundos. Tu contraseña se guarda encriptada en la base de datos.
+                    Crea tu acceso personal. Tu contraseña se guarda encriptada y tu rol define lo que puedes hacer dentro del sistema.
                 </p>
+
+                <ul class="mt-8 space-y-3 text-sm text-stone-300">
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                        </span>
+                        Acceso seguro con contraseña
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                        </span>
+                        Datos guardados en SQL Server
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-300 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                            </svg>
+                        </span>
+                        Roles separados para usuario y admin
+                    </li>
+                </ul>
             </div>
 
             <div class="pt-6 border-t border-stone-800 text-xs text-stone-400">
@@ -33,11 +60,19 @@
             </div>
         </div>
 
-        <!-- Panel derecho: Formulario de Registro -->
-        <div class="md:col-span-7 p-8 sm:p-11 text-stone-800 flex flex-col justify-center">
+        <!-- Panel derecho: formulario -->
+        <div class="md:col-span-7 p-7 sm:p-10 text-stone-800 flex flex-col justify-center">
             <div class="mb-6">
+                <div class="flex items-center gap-2.5 md:hidden mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-amber-600/15 text-amber-700 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v2m0 0a7 7 0 00-7 7h14a7 7 0 00-7-7zm-9 9h18M5 19h14" />
+                        </svg>
+                    </div>
+                    <span class="font-display text-lg font-bold text-stone-900">Restaurante</span>
+                </div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Crear cuenta</h1>
-                <p class="text-sm text-stone-500 mt-1.5">Regístrate para poder ingresar al sistema.</p>
+                <p class="text-sm text-stone-500 mt-1.5">Elige tu rol y completa tus datos para ingresar al sistema.</p>
             </div>
 
             @if (ViewData.ModelState[string.Empty]?.Errors.Count > 0)
@@ -48,35 +83,100 @@
             <form id="registroForm" asp-action="Registro" method="post" novalidate class="space-y-4">
                 <div>
                     <label asp-for="NombreUsuario" class="block text-sm font-semibold text-stone-700 mb-1.5"></label>
-                    <input asp-for="NombreUsuario"
-                           class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
-                           placeholder="Elige un nombre de usuario"
-                           autocomplete="username" />
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400 pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                            </svg>
+                        </span>
+                        <input asp-for="NombreUsuario"
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
+                               placeholder="Elige un nombre de usuario"
+                               autocomplete="username" />
+                    </div>
                     <span asp-validation-for="NombreUsuario" class="block text-xs text-red-600 mt-1"></span>
                 </div>
 
                 <div>
                     <label asp-for="Clave" class="block text-sm font-semibold text-stone-700 mb-1.5"></label>
-                    <input asp-for="Clave"
-                           class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
-                           placeholder="Mínimo 4 caracteres"
-                           autocomplete="new-password" />
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400 pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                            </svg>
+                        </span>
+                        <input asp-for="Clave"
+                               id="claveRegistro"
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
+                               placeholder="Mínimo 4 caracteres"
+                               autocomplete="new-password" />
+                    </div>
                     <span asp-validation-for="Clave" class="block text-xs text-red-600 mt-1"></span>
+
+                    <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                        <span data-criterio="largo" class="px-2 py-1 rounded-md bg-stone-100 text-stone-500 border border-stone-200">8+ caracteres</span>
+                        <span data-criterio="mayuscula" class="px-2 py-1 rounded-md bg-stone-100 text-stone-500 border border-stone-200">Una mayúscula</span>
+                        <span data-criterio="numero" class="px-2 py-1 rounded-md bg-stone-100 text-stone-500 border border-stone-200">Un número</span>
+                    </div>
+                    <p id="notaClaveAdmin" class="hidden text-[11px] text-amber-700 mt-1.5">
+                        Para administradores, los tres requisitos son obligatorios.
+                    </p>
                 </div>
 
                 <div>
                     <label asp-for="ConfirmarClave" class="block text-sm font-semibold text-stone-700 mb-1.5"></label>
-                    <input asp-for="ConfirmarClave"
-                           class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
-                           placeholder="Repite tu contraseña"
-                           autocomplete="new-password" />
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-stone-400 pointer-events-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </span>
+                        <input asp-for="ConfirmarClave"
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
+                               placeholder="Repite tu contraseña"
+                               autocomplete="new-password" />
+                    </div>
                     <span asp-validation-for="ConfirmarClave" class="block text-xs text-red-600 mt-1"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Rol" class="block text-sm font-semibold text-stone-700 mb-1.5"></label>
+                    <select asp-for="Rol"
+                            id="rolSelect"
+                            class="w-full px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition">
+                        <option value="Usuario">Usuario — reservas del restaurante</option>
+                        <option value="Admin">Administrador — gestión total</option>
+                    </select>
+                </div>
+
+                <!-- Verificación de administrador -->
+                <div id="codigoAdminWrap" class="hidden rounded-xl border border-amber-300 bg-amber-50/60 p-4">
+                    <div class="flex items-start gap-3">
+                        <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                            </svg>
+                        </span>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold text-amber-950">Verificación de administrador</p>
+                            <p class="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
+                                Ingresa el código que entrega el dueño del restaurante. Sin este código no se puede crear una cuenta Admin.
+                            </p>
+
+                            <label asp-for="CodigoAdmin" class="block text-sm font-semibold text-amber-950 mt-3 mb-1.5"></label>
+                            <input asp-for="CodigoAdmin"
+                                   class="w-full px-4 py-2.5 rounded-xl border border-amber-300 bg-white text-stone-900 placeholder-stone-400 caret-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-amber-600 transition"
+                                   placeholder="Código de administrador"
+                                   autocomplete="off" />
+                            <span asp-validation-for="CodigoAdmin" class="block text-xs text-red-600 mt-1"></span>
+                        </div>
+                    </div>
                 </div>
 
                 <button type="submit"
                         id="btnRegistro"
                         class="w-full py-2.5 px-4 mt-2 rounded-xl bg-amber-700 hover:bg-amber-800 active:scale-[0.99] text-white font-semibold shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                    Registrarme
+                    Crear mi cuenta
                 </button>
             </form>
 
@@ -94,6 +194,46 @@
     <partial name="_ValidationScriptsPartial" />
     <script>
         (function () {
+            const rolSelect = document.getElementById('rolSelect');
+            const codigoWrap = document.getElementById('codigoAdminWrap');
+            const notaClave = document.getElementById('notaClaveAdmin');
+            const claveInput = document.getElementById('claveRegistro');
+            const criterios = document.querySelectorAll('[data-criterio]');
+
+            // Muestra u oculta la verificación de administrador según el rol.
+            const actualizarRol = () => {
+                const esAdmin = rolSelect?.value === 'Admin';
+                codigoWrap?.classList.toggle('hidden', !esAdmin);
+                notaClave?.classList.toggle('hidden', !esAdmin);
+            };
+
+            rolSelect?.addEventListener('change', actualizarRol);
+            actualizarRol();
+
+            // Revisa los requisitos de contraseña mientras se escribe.
+            const actualizarCriterios = () => {
+                const valor = claveInput?.value || '';
+                const cumple = {
+                    largo: valor.length >= 8,
+                    mayuscula: /[A-ZÁÉÍÓÚÑ]/.test(valor),
+                    numero: /[0-9]/.test(valor)
+                };
+
+                criterios.forEach((c) => {
+                    const activo = cumple[c.dataset.criterio];
+                    c.classList.toggle('bg-emerald-100', activo);
+                    c.classList.toggle('text-emerald-800', activo);
+                    c.classList.toggle('border-emerald-200', activo);
+                    c.classList.toggle('bg-stone-100', !activo);
+                    c.classList.toggle('text-stone-500', !activo);
+                    c.classList.toggle('border-stone-200', !activo);
+                });
+            };
+
+            claveInput?.addEventListener('input', actualizarCriterios);
+            actualizarCriterios();
+
+            // Desactiva el botón mientras se envía el formulario.
             const form = document.getElementById('registroForm');
             const btn = document.getElementById('btnRegistro');
             form?.addEventListener('submit', () => {

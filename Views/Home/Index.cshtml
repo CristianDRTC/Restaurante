@@ -1,14 +1,392 @@
-﻿@{
-    ViewData["Title"] = "Restaurante";
+﻿@model Restaurante.Models.RestaurantePanelViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Inicio";
+
+    var cultura = CultureInfo.GetCultureInfo("es-CO");
+    var disponibles = Model.Mesas.Count(m => m.Estado == "Disponible");
+    var reservadas = Model.Mesas.Count(m => m.Estado == "Reservada");
+    var ocupadas = Model.Mesas.Count(m => m.Estado == "Ocupada");
+
+    // El plato destacado es el lomo si existe; si no, el primero de la carta.
+    var destacado = Model.Productos.FirstOrDefault(p => p.Nombre.Contains("Lomo", StringComparison.OrdinalIgnoreCase))
+                    ?? Model.Productos.FirstOrDefault();
 }
 
-<div class="text-center py-5">
-    <h1 class="display-4">Restaurante</h1>
-    <p class="text-muted">Administra clientes y organiza la operación del restaurante.</p>
-    <div class="d-flex justify-content-center gap-2 mt-3">
-        <a asp-controller="Clientes" asp-action="Index" class="btn btn-primary">Ver clientes</a>
-        <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="m-0">
-            <button type="submit" class="btn btn-outline-danger">Cerrar sesión</button>
+<partial name="_FondoAnimado" />
+
+<div class="relative z-10 space-y-14 sm:space-y-20 animate-enter">
+
+    <!-- ============================================================
+         HERO: presentación principal con foto del salón y horario
+         ============================================================ -->
+    <section class="relative overflow-hidden rounded-[2rem] border border-amber-500/20 bg-[#1c1613]/85 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+        <div class="grid lg:grid-cols-2">
+
+            <div class="p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-amber-50 leading-[1.02] tracking-tight text-balance">
+                    El fuego hace<br class="hidden sm:block" /> la diferencia.
+                </h1>
+
+                <p class="mt-5 text-sm sm:text-base text-stone-300 leading-relaxed max-w-xl">
+                    Cocina artesanal a la brasa, ingredientes de la región y mesas pensadas para compartir.
+                    Reserva en segundos y llega a disfrutar sin complicaciones.
+                </p>
+
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="#reservas"
+                       class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 active:scale-[0.99] text-white font-semibold text-sm transition shadow-lg shadow-amber-950/40">
+                        Reservar una mesa
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                    <a href="#carta"
+                       class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-stone-700 bg-stone-900/60 hover:bg-stone-800 text-stone-100 font-semibold text-sm transition">
+                        Ver la carta
+                    </a>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-stone-800 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-stone-400">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        @disponibles mesas disponibles
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        @Model.Productos.Count platos en carta
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full @(Model.EstaAbierto ? "bg-emerald-400" : "bg-amber-400")"></span>
+                        @(Model.EstaAbierto ? "Abierto ahora" : "Cerrado ahora")
+                    </span>
+                </div>
+            </div>
+
+            <div class="relative min-h-[300px] sm:min-h-[400px] lg:min-h-[520px]">
+                <img src="~/images/hero-interior.jpg"
+                     alt="Salón del restaurante con luz cálida y mesas servidas"
+                     class="absolute inset-0 w-full h-full object-cover"
+                     asp-append-version="true" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#1c1613] via-[#1c1613]/20 to-transparent lg:bg-gradient-to-r lg:from-[#1c1613] lg:via-[#1c1613]/10 lg:to-transparent"></div>
+
+                <div class="absolute bottom-5 left-5 right-5 rounded-2xl border border-amber-500/25 bg-[#120d0b]/85 backdrop-blur-md p-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-amber-200">Horario de hoy</p>
+                            <p class="text-sm text-stone-200 mt-0.5">09:00 a.m. – 10:00 p.m.</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold @(Model.EstaAbierto ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30" : "bg-amber-500/15 text-amber-300 border border-amber-500/30")">
+                            <span class="w-1.5 h-1.5 rounded-full @(Model.EstaAbierto ? "bg-emerald-400 animate-pulse" : "bg-amber-400")"></span>
+                            @(Model.EstaAbierto ? "Abierto" : "Cerrado")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         HISTORIA: del fuego a la mesa
+         ============================================================ -->
+    <section class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div class="relative">
+            <div class="overflow-hidden rounded-[2rem] border border-stone-800 shadow-2xl">
+                <img src="~/images/plato-lomo.jpg"
+                     alt="Plato de la casa recién servido"
+                     class="w-full h-[420px] sm:h-[520px] object-cover"
+                     asp-append-version="true" />
+            </div>
+
+            <div class="absolute -bottom-6 -right-4 sm:-right-8 w-40 sm:w-56 rounded-2xl overflow-hidden border border-amber-500/30 shadow-xl hidden sm:block">
+                <img src="~/images/parrilla.jpg"
+                     alt="Carnes a la parrilla"
+                     class="w-full h-32 sm:h-40 object-cover"
+                     asp-append-version="true" />
+            </div>
+        </div>
+
+        <div>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                Del fuego directo a tu mesa
+            </h2>
+            <p class="mt-4 text-stone-300 leading-relaxed">
+                Cada plato pasa por la brasa, el punto exacto y el cuidado de quien cocina como si fuera para su familia.
+                Trabajamos con ingredientes frescos y recetas que se sienten en casa.
+            </p>
+
+            <dl class="mt-8 space-y-5">
+                <div class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <dt class="font-semibold text-stone-100">Brasa y leña</dt>
+                        <dd class="text-sm text-stone-400 mt-1 leading-relaxed">El sabor ahumado que no se improvisa: fuego real y tiempo justo.</dd>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <dt class="font-semibold text-stone-100">Salón para compartir</dt>
+                        <dd class="text-sm text-stone-400 mt-1 leading-relaxed">Mesas para dos, para la familia o para ese grupo que siempre tiene algo que celebrar.</dd>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </span>
+                    <div>
+                        <dt class="font-semibold text-stone-100">Reserva sin filas</dt>
+                        <dd class="text-sm text-stone-400 mt-1 leading-relaxed">Elige tu mesa desde esta página y confirma al instante. Sin llamadas ni esperas.</dd>
+                    </div>
+                </div>
+            </dl>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CARTA: plato destacado + menú por categorías
+         ============================================================ -->
+    <section id="carta" class="scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+            <div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">La carta</h2>
+                <p class="text-sm text-stone-400 mt-2">Una selección de la casa. Precios en pesos colombianos.</p>
+            </div>
+            <span class="text-xs font-medium text-amber-200/80">@Model.Productos.Count platos disponibles</span>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+            @if (destacado is not null)
+            {
+                <div class="lg:col-span-5 relative overflow-hidden rounded-[1.75rem] border border-amber-500/20 min-h-[340px]">
+                    <img src="~/images/@ImagenesMenu.ParaProducto(destacado.Nombre)"
+                         alt="@destacado.Nombre"
+                         class="absolute inset-0 w-full h-full object-cover"
+                         asp-append-version="true" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+
+                    <div class="relative h-full flex flex-col justify-end p-6">
+                        <h3 class="font-display text-2xl font-bold text-white">@destacado.Nombre</h3>
+                        <p class="text-sm text-stone-300 mt-1 max-w-sm leading-relaxed">@destacado.Descripcion</p>
+                        <div class="mt-4 flex items-center gap-3">
+                            <span class="text-lg font-semibold text-amber-200">@destacado.Precio.ToString("C0", cultura)</span>
+                            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-[11px] font-semibold text-amber-100">
+                                Favorito de la casa
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-8">
+                @foreach (var categoria in Model.Categorias)
+                {
+                    var items = Model.Productos
+                        .Where(p => p.IdCategoria == categoria.IdCategoria)
+                        .ToList();
+
+                    if (items.Count > 0)
+                    {
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-amber-100 border-b border-stone-800 pb-2">
+                                @categoria.Nombre
+                            </h3>
+                            <div class="mt-3 space-y-4">
+                                @foreach (var producto in items)
+                                {
+                                    <div class="flex items-start justify-between gap-4">
+                                        <div>
+                                            <p class="font-semibold text-stone-100 text-sm">@producto.Nombre</p>
+                                            <p class="text-xs text-stone-400 mt-1 leading-relaxed">@producto.Descripcion</p>
+                                        </div>
+                                        <span class="text-sm font-semibold text-amber-200 whitespace-nowrap">
+                                            @producto.Precio.ToString("C0", cultura)
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         GALERÍA: ambiente del restaurante
+         ============================================================ -->
+    <section>
+        <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[130px] sm:auto-rows-[200px] gap-3 sm:gap-4">
+            <div class="col-span-2 row-span-2 relative overflow-hidden rounded-[1.75rem] border border-stone-800 group">
+                <img src="~/images/mesa-servida.jpg"
+                     alt="Mesa servida para compartir"
+                     class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105"
+                     asp-append-version="true" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent"></div>
+                <div class="absolute bottom-0 p-5 sm:p-6">
+                    <p class="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                        Momentos que se sirven en la mesa.
+                    </p>
+                </div>
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-stone-800 group">
+                <img src="~/images/ambiente.jpg" alt="Ambiente del salón" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" asp-append-version="true" />
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-stone-800 group">
+                <img src="~/images/plato-pechuga.jpg" alt="Plato de pechuga a la plancha" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" asp-append-version="true" />
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-stone-800 group">
+                <img src="~/images/bebida-limonada.jpg" alt="Limonada de hierbabuena" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" asp-append-version="true" />
+            </div>
+
+            <div class="relative overflow-hidden rounded-2xl border border-stone-800 group">
+                <img src="~/images/parrilla.jpg" alt="Carnes a la brasa" class="absolute inset-0 w-full h-full object-cover transition duration-700 group-hover:scale-105" asp-append-version="true" />
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         RESERVAS: pasos + mesas disponibles
+         ============================================================ -->
+    <section id="reservas" class="scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
+            <div>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Reserva tu mesa</h2>
+                <p class="text-sm text-stone-400 mt-2">Elige una mesa disponible y confirma. La reserva se guarda al instante.</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs text-stone-400">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Disponible</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Reservada</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-stone-500"></span>Ocupada</span>
+            </div>
+        </div>
+
+        @if (TempData["Ok"] is string ok)
+        {
+            <div class="mb-4 rounded-xl bg-emerald-950/90 border border-emerald-500/40 px-4 py-3 text-sm font-medium text-emerald-200">
+                @ok
+            </div>
+        }
+        @if (TempData["Error"] is string err)
+        {
+            <div class="mb-4 rounded-xl bg-red-950/90 border border-red-500/40 px-4 py-3 text-sm font-medium text-red-200">
+                @err
+            </div>
+        }
+
+        <form asp-action="ReservarMesa" method="post" class="mb-8 rounded-2xl border border-stone-700 bg-[#1c1613]/90 p-5 sm:p-7">
+            <div asp-validation-summary="ModelOnly" class="mb-4 text-sm text-red-300"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <label class="text-sm text-stone-300">Documento
+                    <input asp-for="Reserva.Documento" autocomplete="off" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Documento" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Nombres
+                    <input asp-for="Reserva.Nombres" autocomplete="given-name" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Nombres" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Apellidos
+                    <input asp-for="Reserva.Apellidos" autocomplete="family-name" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Apellidos" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Teléfono
+                    <input asp-for="Reserva.Telefono" autocomplete="tel" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Telefono" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Correo (opcional)
+                    <input asp-for="Reserva.Correo" autocomplete="email" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Correo" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Mesa
+                    <select asp-for="Reserva.IdMesa" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white">
+                        <option value="0">Selecciona una mesa</option>
+                        @foreach (var mesa in Model.Mesas.Where(m => m.Estado == "Disponible"))
+                        {
+                            <option value="@mesa.IdMesa">Mesa @mesa.Numero, hasta @mesa.Capacidad personas</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Reserva.IdMesa" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Día
+                    <input asp-for="Reserva.Fecha" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Fecha" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Hora
+                    <input asp-for="Reserva.Hora" type="time" min="09:00" max="21:00" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Hora" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Personas
+                    <input asp-for="Reserva.Personas" type="number" min="1" max="20" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Personas" class="text-xs text-red-300"></span>
+                </label>
+                <label class="text-sm text-stone-300">Nota (opcional)
+                    <input asp-for="Reserva.Nota" maxlength="300" class="mt-1 w-full rounded-lg border border-stone-700 bg-stone-950 px-3 py-2 text-white" />
+                    <span asp-validation-for="Reserva.Nota" class="text-xs text-red-300"></span>
+                </label>
+            </div>
+            <button type="submit" class="mt-5 rounded-lg bg-amber-600 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-500">Confirmar reserva</button>
         </form>
-    </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach (var mesa in Model.Mesas)
+            {
+                var disponible = mesa.Estado == "Disponible";
+                var badgeClass = mesa.Estado switch
+                {
+                    "Disponible" => "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30",
+                    "Reservada" => "bg-amber-500/15 text-amber-300 border border-amber-500/30",
+                    _ => "bg-stone-800 text-stone-300 border border-stone-700"
+                };
+
+                <article class="rounded-2xl border @(disponible ? "border-emerald-500/25 hover:border-emerald-400/50" : "border-stone-800") bg-[#1c1613]/80 p-5 transition flex flex-col justify-between gap-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white">Mesa @mesa.Numero</h3>
+                            <p class="text-xs text-stone-400 mt-1 inline-flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                                </svg>
+                                @mesa.Capacidad personas
+                            </p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold @badgeClass">@mesa.Estado</span>
+                    </div>
+
+                    <p class="text-xs text-stone-400">@(disponible ? "Disponible para reservar" : "No disponible")</p>
+                </article>
+            }
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CIERRE: invitación final
+         ============================================================ -->
+    <section class="rounded-[2rem] border border-amber-500/20 bg-gradient-to-r from-[#1c1613] to-[#2a1c12] p-8 sm:p-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">¿Listo para compartir en la mesa?</h2>
+            <p class="text-sm text-stone-400 mt-2">Reserva tu mesa y deja que la cocina haga el resto.</p>
+        </div>
+        <a href="#reservas"
+           class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition shadow-lg shadow-amber-950/40 whitespace-nowrap">
+            Reservar ahora
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12l-7.5 7.5M21 12H3" />
+            </svg>
+        </a>
+    </section>
 </div>

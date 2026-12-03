@@ -33,6 +33,28 @@ builder.Services.AddScoped<IClienteService, ClienteService>();
 
 var app = builder.Build();
 
+// Al iniciar, creamos la base de datos, las tablas y los procedimientos almacenados.
+// Si SQL Server no está disponible, mostramos un mensaje claro en la consola.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<RestauranteContext>();
+    try
+    {
+        await BaseDatosPreparacion.PrepararAsync(db);
+    }
+    catch (Exception ex)
+    {
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine();
+        Console.WriteLine("No se pudo preparar la base de datos SQL Server.");
+        Console.WriteLine("Revisa la cadena de conexión en appsettings.Development.json.");
+        Console.WriteLine("Asegúrate de que SQL Server esté encendido y que la contraseña sea correcta.");
+        Console.WriteLine($"Detalle: {ex.Message}");
+        Console.ResetColor();
+        throw;
+    }
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {

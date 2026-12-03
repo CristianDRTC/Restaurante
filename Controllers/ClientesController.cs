@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Restaurante.Models;
 using Restaurante.Services;
-using Microsoft.AspNetCore.Mvc;
 
 namespace Restaurante.Controllers;
 
+[Authorize(Roles = "Admin")]
 [Route("Clientes/[action]")]
 public class ClientesController : Controller
 {
@@ -28,8 +30,14 @@ public class ClientesController : Controller
 
         if (!ModelState.IsValid) return View(cliente);
 
-        await _clientes.CrearAsync(cliente);
-        TempData["Ok"] = "Cliente registrado.";
+        var resultado = await _clientes.CrearAsync(cliente);
+        if (!resultado.Exito)
+        {
+            ModelState.AddModelError(string.Empty, resultado.Mensaje);
+            return View(cliente);
+        }
+
+        TempData["Ok"] = resultado.Mensaje;
         return RedirectToAction(nameof(Index));
     }
 
@@ -50,15 +58,22 @@ public class ClientesController : Controller
 
         if (!ModelState.IsValid) return View(cliente);
 
-        await _clientes.ActualizarAsync(cliente);
-        TempData["Ok"] = "Cliente actualizado.";
+        var resultado = await _clientes.ActualizarAsync(cliente);
+        if (!resultado.Exito)
+        {
+            ModelState.AddModelError(string.Empty, resultado.Mensaje);
+            return View(cliente);
+        }
+
+        TempData["Ok"] = resultado.Mensaje;
         return RedirectToAction(nameof(Index));
     }
 
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CambiarEstado(int id)
     {
-        await _clientes.CambiarEstadoAsync(id);
+        var resultado = await _clientes.CambiarEstadoAsync(id);
+        TempData[resultado.Exito ? "Ok" : "Error"] = resultado.Mensaje;
         return RedirectToAction(nameof(Index));
     }
 }

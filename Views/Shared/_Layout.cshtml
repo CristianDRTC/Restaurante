@@ -1,4 +1,10 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var controllerActual = ViewContext.RouteData.Values["controller"]?.ToString();
+    var esHome = string.Equals(controllerActual, "Home", StringComparison.OrdinalIgnoreCase);
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var esAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="utf-8" />
@@ -6,91 +12,75 @@
     <title>@ViewData["Title"] - Restaurante</title>
     <script type="importmap"></script>
 
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-        <link rel="stylesheet" href="~/Restaurante.styles.css" asp-append-version="true" />
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                corePlugins: { preflight: false }
-            }
-        </script>
-        <style>
-            /* Evita que la clase .collapse de Tailwind oculte el menú de Bootstrap */
-            .navbar-collapse.collapse { visibility: visible !important; }
-        </style>
-    }
-    else
-    {
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <script src="https://cdn.tailwindcss.com"></script>
-        <script>
-            tailwind.config = {
-                theme: {
-                    extend: {
-                        fontFamily: {
-                            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                            display: ['"Playfair Display"', 'Georgia', 'serif']
-                        }
-                    }
-                }
-            }
-        </script>
-        <style>
-            @@keyframes fadeSlideUp {
-                from { opacity: 0; transform: translateY(10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            .animate-enter {
-                animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-            }
-        </style>
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        @@keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-enter {
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+    </style>
+
+    <link rel="stylesheet" href="~/css/tailwind.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
 </head>
-<body class="@(User.Identity?.IsAuthenticated == true ? "" : "bg-[#14100e] text-stone-100 min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900")">
-    @if (User.Identity?.IsAuthenticated == true)
+<body class="@(!autenticado || esHome ? "bg-[#120d0b] text-stone-100 min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900" : "bg-[#f6f1ea] text-stone-800 min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900")">
+    @if (autenticado)
     {
-        <header>
-            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-                <div class="container-fluid">
-                    <a class="navbar-brand fw-bold text-amber-700" asp-area="" asp-controller="Home" asp-action="Index">Restaurante</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                            aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-controller="Clientes" asp-action="Index">Clientes</a>
-                            </li>
-                        </ul>
-                        <div class="d-flex align-items-center gap-3">
-                            <span class="small text-muted">Hola, <strong>@User.Identity.Name</strong></span>
-                            <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="m-0">
-                                <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
-                            </form>
-                        </div>
+        <header class="bg-[#1c1613] text-stone-100 border-b border-stone-800 sticky top-0 z-30">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-6">
+                        <a asp-controller="@(esAdmin ? "Admin" : "Home")" asp-action="Index" class="flex items-center gap-2.5 text-amber-50 hover:text-amber-200 transition">
+                            <span class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v2m0 0a7 7 0 00-7 7h14a7 7 0 00-7-7zm-9 9h18M5 19h14" />
+                                </svg>
+                            </span>
+                            <span class="font-display text-lg font-bold tracking-tight">Restaurante</span>
+                        </a>
+
+                        <nav class="flex items-center gap-1 text-sm font-medium overflow-x-auto max-w-[42vw] sm:max-w-none">
+                            @if (esAdmin)
+                            {
+                                <a asp-controller="Admin" asp-action="Index" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-stone-800/80 transition whitespace-nowrap">Panel Admin</a>
+                            }
+                            <a asp-controller="Home" asp-action="Index" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-stone-800/80 transition whitespace-nowrap">Inicio y Reservas</a>
+                            @if (esAdmin)
+                            {
+                                <a asp-controller="Clientes" asp-action="Index" class="px-3 py-1.5 rounded-lg text-stone-300 hover:text-white hover:bg-stone-800/80 transition whitespace-nowrap">Clientes</a>
+                            }
+                        </nav>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <span class="hidden md:inline-flex items-center gap-2 text-xs text-stone-300 bg-stone-800/90 px-3 py-1.5 rounded-full border border-stone-700">
+                            <span>@User.Identity?.Name</span>
+                            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide @(esAdmin ? "bg-amber-500/20 text-amber-300" : "bg-stone-700 text-stone-200")">
+                                @(esAdmin ? "Admin" : "Usuario")
+                            </span>
+                        </span>
+                        <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post" class="m-0">
+                            <button type="submit" class="px-3.5 py-1.5 rounded-lg border border-red-400/40 text-red-200 hover:bg-red-500/20 hover:text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                Cerrar sesión
+                            </button>
+                        </form>
                     </div>
                 </div>
-            </nav>
         </header>
-        <div class="container">
-            <main role="main" class="pb-3">
-                @RenderBody()
-            </main>
-        </div>
-        <footer class="border-top footer text-muted">
-            <div class="container">
-                &copy; 2026 - Restaurante
-            </div>
-        </footer>
+
+        <main role="main" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8 pb-20">
+            @RenderBody()
+        </main>
+
+        @if (esHome)
+        {
+            <partial name="_FooterRestaurante" />
+        }
     }
     else
     {
@@ -102,10 +92,6 @@
     <partial name="_ManualUsuario" />
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    @if (User.Identity?.IsAuthenticated == true)
-    {
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    }
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

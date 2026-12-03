@@ -1,4 +1,4 @@
-<!-- Botón flotante en la esquina inferior derecha -->
+<!-- Botón flotante del manual -->
 <button type="button"
         id="abrirManualBtn"
         onclick="abrirManual()"
@@ -11,112 +11,358 @@
     <span>Manual de usuario</span>
 </button>
 
-<!-- Modal interactivo del Manual de Usuario -->
+<!-- Manual completo -->
 <div id="manualUsuarioModal"
-     class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs"
-     onclick="if (event.target === this) cerrarManual()">
-    <div class="w-full max-w-2xl rounded-2xl bg-[#faf7f2] text-stone-800 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.75)] border border-stone-300/80 overflow-hidden">
+     class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/70 backdrop-blur-sm"
+     onclick="if (event.target === this) cerrarManual()"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="manualTitulo">
+
+    <div class="w-full max-w-5xl max-h-[92vh] rounded-2xl bg-[#faf7f2] text-stone-800 shadow-[0_28px_80px_-15px_rgba(0,0,0,0.8)] border border-stone-300/80 overflow-hidden flex flex-col">
+
         <!-- Encabezado -->
-        <div class="flex items-center justify-between px-6 py-4 bg-[#1c1613] text-amber-50 border-b border-stone-800">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+        <div class="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-[#1c1613] text-amber-50 border-b border-stone-800 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
                     <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
                     </svg>
                 </div>
-                <div>
-                    <h5 class="text-base font-bold m-0 text-white">Manual de Usuario — Restaurante</h5>
-                    <p class="text-xs text-stone-400 m-0">Guía rápida de acceso, clientes y seguridad</p>
+                <div class="min-w-0">
+                    <h5 id="manualTitulo" class="text-base font-bold m-0 text-white truncate">Manual de usuario</h5>
+                    <p class="text-xs text-stone-400 m-0 truncate">Guía completa: acceso, reservas, panel y seguridad</p>
                 </div>
             </div>
             <button type="button"
                     onclick="cerrarManual()"
-                    class="w-8 h-8 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 flex items-center justify-center text-xl leading-none transition cursor-pointer"
+                    class="w-9 h-9 shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 flex items-center justify-center text-2xl leading-none transition cursor-pointer"
                     aria-label="Cerrar manual">
                 &times;
             </button>
         </div>
 
-        <!-- Pestañas de navegación -->
-        <div class="flex gap-1 px-6 pt-4 bg-[#f3ede4] border-b border-stone-200">
-            <button type="button" data-manual-tab="acceso" onclick="cambiarTabManual('acceso')"
-                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-amber-700 text-amber-800 bg-[#faf7f2] transition cursor-pointer">
-                1. Acceso y Registro
-            </button>
-            <button type="button" data-manual-tab="clientes" onclick="cambiarTabManual('clientes')"
-                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition cursor-pointer">
-                2. Clientes
-            </button>
-            <button type="button" data-manual-tab="seguridad" onclick="cambiarTabManual('seguridad')"
-                    class="manual-tab px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 border-transparent text-stone-500 hover:text-stone-800 transition cursor-pointer">
-                3. Seguridad y Sesión
-            </button>
+        <div class="flex-1 min-h-0 flex flex-col">
+
+            <!-- Pestañas en móvil -->
+            <div class="md:hidden flex gap-2 overflow-x-auto p-3 bg-[#f3ede4] border-b border-stone-200 shrink-0">
+                <button type="button" data-manual-tab="acceso" onclick="cambiarTabManual('acceso')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300 activo">Primeros pasos</button>
+                <button type="button" data-manual-tab="inicio" onclick="cambiarTabManual('inicio')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300">Inicio y reservas</button>
+                <button type="button" data-manual-tab="admin" onclick="cambiarTabManual('admin')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300">Panel admin</button>
+                <button type="button" data-manual-tab="clientes" onclick="cambiarTabManual('clientes')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300">Clientes</button>
+                <button type="button" data-manual-tab="seguridad" onclick="cambiarTabManual('seguridad')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300">Seguridad</button>
+                <button type="button" data-manual-tab="faq" onclick="cambiarTabManual('faq')" class="manual-tab shrink-0 whitespace-nowrap px-3 py-2 rounded-lg text-xs font-semibold border border-stone-300">Preguntas</button>
+            </div>
+
+            <div class="flex-1 min-h-0 flex">
+
+                <!-- Menú lateral en escritorio -->
+                <nav class="hidden md:flex md:flex-col w-60 shrink-0 bg-[#f3ede4] border-r border-stone-200 p-3 gap-1 overflow-y-auto">
+                    <p class="px-3 pt-2 pb-1 text-[11px] font-bold uppercase tracking-wider text-stone-500">Contenido</p>
+                    <button type="button" data-manual-tab="acceso" onclick="cambiarTabManual('acceso')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold activo">1. Primeros pasos</button>
+                    <button type="button" data-manual-tab="inicio" onclick="cambiarTabManual('inicio')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold">2. Inicio y reservas</button>
+                    <button type="button" data-manual-tab="admin" onclick="cambiarTabManual('admin')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold">3. Panel de administrador</button>
+                    <button type="button" data-manual-tab="clientes" onclick="cambiarTabManual('clientes')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold">4. Clientes</button>
+                    <button type="button" data-manual-tab="seguridad" onclick="cambiarTabManual('seguridad')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold">5. Seguridad y sesión</button>
+                    <button type="button" data-manual-tab="faq" onclick="cambiarTabManual('faq')" class="manual-tab w-full px-3 py-2.5 rounded-xl text-sm font-semibold">6. Preguntas frecuentes</button>
+
+                    <div class="mt-auto pt-4">
+                        <div class="rounded-xl bg-white/70 border border-stone-300 p-3">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Atajo</p>
+                            <p class="text-xs text-stone-600 mt-1">
+                                Presiona <kbd class="px-1.5 py-0.5 rounded bg-white border border-stone-300 text-stone-700 font-semibold">Esc</kbd> para cerrar.
+                            </p>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Contenido -->
+                <div class="flex-1 overflow-y-auto manual-scroll p-5 sm:p-7 bg-[#faf7f2] text-stone-800">
+
+                    <!-- 1. PRIMEROS PASOS -->
+                    <div id="tab-acceso" class="manual-panel space-y-4">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Primeros pasos</h2>
+                            <p class="text-sm text-stone-600 mt-1">Todo empieza en la pantalla de inicio de sesión.</p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4 flex gap-3.5">
+                            <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">1</span>
+                            <div>
+                                <h3 class="font-bold text-stone-900 mb-1">Inicia sesión</h3>
+                                <p class="text-sm text-stone-600 leading-relaxed">
+                                    Escribe tu <strong>usuario</strong> y tu <strong>contraseña</strong>. Usa el ícono del ojo si quieres revisar lo que escribiste antes de entrar.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4 flex gap-3.5">
+                            <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">2</span>
+                            <div>
+                                <h3 class="font-bold text-stone-900 mb-1">Crea tu cuenta</h3>
+                                <p class="text-sm text-stone-600 leading-relaxed">
+                                    Si no tienes cuenta, pulsa <strong>Regístrate aquí</strong>. Elige un nombre de usuario único y una contraseña de mínimo 4 caracteres.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 flex gap-3.5">
+                            <span class="w-8 h-8 shrink-0 rounded-lg bg-amber-200 text-amber-900 flex items-center justify-center font-bold text-xs">3</span>
+                            <div>
+                                <h3 class="font-bold text-amber-950 mb-1">Verificación para administradores</h3>
+                                <p class="text-sm text-amber-900/85 leading-relaxed">
+                                    Para crear una cuenta <strong>Admin</strong> debes ingresar el <strong>código de administrador</strong> que entrega el dueño del restaurante.
+                                    Además, la contraseña debe tener <strong>mínimo 8 caracteres, una mayúscula y un número</strong>.
+                                </p>
+                                <p class="text-xs text-amber-800/80 mt-2">
+                                    El código se configura en el sistema y no se muestra en esta guía. No lo compartas.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 overflow-hidden">
+                            <table class="w-full text-sm">
+                                <thead class="bg-stone-100 text-left text-xs uppercase tracking-wider text-stone-500">
+                                    <tr>
+                                        <th class="px-4 py-2.5">Rol</th>
+                                        <th class="px-4 py-2.5">Qué puede hacer</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200">
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-stone-800">Usuario</td>
+                                        <td class="px-4 py-3 text-stone-600">Ver el inicio, la carta y reservar mesas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3 font-semibold text-stone-800">Admin</td>
+                                        <td class="px-4 py-3 text-stone-600">Todo lo anterior y, además, el panel de administración, la gestión de mesas, usuarios y clientes.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 2. INICIO Y RESERVAS -->
+                    <div id="tab-inicio" class="manual-panel hidden space-y-4">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Inicio y reservas</h2>
+                            <p class="text-sm text-stone-600 mt-1">La página principal reúne la carta, el ambiente y las mesas disponibles.</p>
+                        </div>
+
+                        <div class="grid sm:grid-cols-3 gap-3">
+                            <div class="rounded-xl bg-white border border-stone-200 p-4">
+                                <p class="font-bold text-stone-900 text-sm">La carta</p>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">Consulta los platos, su descripción y el precio en pesos colombianos.</p>
+                            </div>
+                            <div class="rounded-xl bg-white border border-stone-200 p-4">
+                                <p class="font-bold text-stone-900 text-sm">El ambiente</p>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">Una galería con el salón, los platos y los detalles de la casa.</p>
+                            </div>
+                            <div class="rounded-xl bg-white border border-stone-200 p-4">
+                                <p class="font-bold text-stone-900 text-sm">Las reservas</p>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed">Mesas en tiempo real con su estado y capacidad.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">¿Cómo reservo una mesa?</h3>
+                            <ol class="space-y-2 text-sm text-stone-600 list-decimal list-inside">
+                                <li>Baja hasta la sección <strong>Reserva tu mesa</strong>.</li>
+                                <li>Busca una mesa con el estado <strong>Disponible</strong> (verde).</li>
+                                <li>Pulsa <strong>Reservar esta mesa</strong>. Verás un mensaje de confirmación y la mesa cambiará a <strong>Reservada</strong>.</li>
+                            </ol>
+                        </div>
+
+                        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+                            <h3 class="font-bold text-amber-950 mb-1">Estados de las mesas</h3>
+                            <ul class="text-sm text-amber-900/85 space-y-1.5">
+                                <li><strong>Disponible:</strong> se puede reservar.</li>
+                                <li><strong>Reservada:</strong> ya tiene una reserva; no se puede volver a reservar.</li>
+                                <li><strong>Ocupada:</strong> está en uso en este momento.</li>
+                            </ul>
+                            <p class="text-xs text-amber-800/80 mt-2">Si tu mesa ya no está disponible, elige otra. Los cambios se guardan al instante en la base de datos.</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. PANEL ADMIN -->
+                    <div id="tab-admin" class="manual-panel hidden space-y-4">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Panel de administrador</h2>
+                            <p class="text-sm text-stone-600 mt-1">Solo visible para cuentas con rol <strong>Admin</strong>.</p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Resumen del salón</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Al entrar verás cuántas mesas están disponibles, reservadas y ocupadas, además del horario de servicio y el total de clientes registrados.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Agregar una mesa</h3>
+                            <ol class="space-y-2 text-sm text-stone-600 list-decimal list-inside">
+                                <li>En <strong>Control de Mesas</strong>, escribe el número de mesa y la capacidad.</li>
+                                <li>Pulsa <strong>+ Agregar mesa</strong>.</li>
+                                <li>La mesa aparecerá como <strong>Disponible</strong> para que los usuarios puedan reservarla.</li>
+                            </ol>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Cambiar el estado de una mesa</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Usa los botones <strong>Disponible</strong>, <strong>Reservada</strong> u <strong>Ocupada</strong> al lado de cada mesa.
+                                El estado actual aparece resaltado y no se puede volver a pulsar.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Gestión de usuarios</h3>
+                            <ul class="text-sm text-stone-600 space-y-1.5 list-disc list-inside">
+                                <li>Cambia el rol entre <strong>Admin</strong> y <strong>Usuario</strong>.</li>
+                                <li>Activa o desactiva una cuenta sin borrar su historial.</li>
+                                <li>No puedes desactivar tu propia cuenta ni cambiar tu propio rol mientras estás conectado.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-stone-100 border border-stone-200 p-4">
+                            <p class="text-xs text-stone-600 leading-relaxed">
+                                Todos los cambios del panel se guardan mediante <strong>procedimientos almacenados</strong> en SQL Server.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. CLIENTES -->
+                    <div id="tab-clientes" class="manual-panel hidden space-y-4">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Clientes</h2>
+                            <p class="text-sm text-stone-600 mt-1">Módulo disponible para administradores.</p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Consultar y buscar</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Entra a <strong>Clientes</strong> desde la barra superior. Escribe un documento, un nombre o un apellido en el buscador y pulsa <strong>Buscar</strong>.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Registrar un cliente</h3>
+                            <ol class="space-y-2 text-sm text-stone-600 list-decimal list-inside">
+                                <li>Pulsa <strong>Nuevo cliente</strong>.</li>
+                                <li>Completa documento, nombres, apellidos, teléfono y correo.</li>
+                                <li>Pulsa <strong>Guardar</strong>. El documento no se puede repetir.</li>
+                            </ol>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Editar o cambiar el estado</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Usa <strong>Editar</strong> para corregir los datos. Con el botón de estado puedes <strong>activar</strong> o <strong>desactivar</strong> un cliente sin borrar su información.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-amber-50 border border-amber-200 p-4">
+                            <p class="text-sm text-amber-900/85 leading-relaxed">
+                                <strong>Consejo:</strong> antes de crear un cliente, búscalo por documento para evitar registros duplicados.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. SEGURIDAD -->
+                    <div id="tab-seguridad" class="manual-panel hidden space-y-4">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Seguridad y sesión</h2>
+                            <p class="text-sm text-stone-600 mt-1">El sistema protege las rutas y las contraseñas.</p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Rutas protegidas</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                No se puede entrar a <strong>Inicio</strong>, <strong>Panel Admin</strong> o <strong>Clientes</strong> escribiendo la dirección directamente sin haber iniciado sesión. El sistema redirige al Login.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Contraseñas seguras</h3>
+                            <ul class="text-sm text-stone-600 space-y-1.5 list-disc list-inside">
+                                <li>Las contraseñas se guardan <strong>encriptadas</strong>, nunca en texto plano.</li>
+                                <li>Las cuentas de administrador exigen una contraseña más fuerte.</li>
+                                <li>El código de administrador se valida en el servidor antes de crear la cuenta.</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl bg-white border border-stone-200 p-4">
+                            <h3 class="font-bold text-stone-900 mb-2">Cerrar sesión</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">
+                                Al terminar tu turno, pulsa el botón rojo <strong>Cerrar sesión</strong> en la esquina superior derecha. Volverás al Login y tu sesión se cerrará de inmediato.
+                            </p>
+                        </div>
+
+                        <div class="rounded-xl bg-red-50 border border-red-200 p-4">
+                            <h3 class="font-bold text-red-900 mb-1">Recomendaciones</h3>
+                            <ul class="text-sm text-red-900/80 space-y-1.5 list-disc list-inside">
+                                <li>No compartas tu contraseña ni el código de administrador.</li>
+                                <li>Si usas un equipo compartido, cierra sesión al terminar.</li>
+                                <li>Usa una contraseña distinta para cada persona del equipo.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 6. FAQ -->
+                    <div id="tab-faq" class="manual-panel hidden space-y-3">
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-stone-900">Preguntas frecuentes</h2>
+                            <p class="text-sm text-stone-600 mt-1">Respuestas rápidas a las dudas más comunes.</p>
+                        </div>
+
+                        <details class="rounded-xl bg-white border border-stone-200 p-4">
+                            <summary class="font-semibold text-stone-900 cursor-pointer">¿Qué hago si olvidé mi contraseña?</summary>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Pide al administrador que cree una cuenta nueva o que actualice tu acceso. Por seguridad, el sistema no muestra las contraseñas guardadas.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl bg-white border border-stone-200 p-4">
+                            <summary class="font-semibold text-stone-900 cursor-pointer">¿Por qué una mesa aparece como reservada?</summary>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Porque otra persona ya la reservó. Solo las mesas en estado <strong>Disponible</strong> se pueden reservar.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl bg-white border border-stone-200 p-4">
+                            <summary class="font-semibold text-stone-900 cursor-pointer">¿Dónde consigo el código de administrador?</summary>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Lo entrega el dueño o el responsable del restaurante. No está publicado en la página y no se debe compartir.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl bg-white border border-stone-200 p-4">
+                            <summary class="font-semibold text-stone-900 cursor-pointer">¿Puedo cambiar mi rol?</summary>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                No. Solo un administrador puede cambiar el rol de un usuario desde el panel. Tampoco puedes cambiar tu propio rol mientras estás conectado.
+                            </p>
+                        </details>
+
+                        <details class="rounded-xl bg-white border border-stone-200 p-4">
+                            <summary class="font-semibold text-stone-900 cursor-pointer">¿Los datos se guardan aunque cierre la página?</summary>
+                            <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                                Sí. Las reservas, mesas, usuarios y clientes se guardan en SQL Server mediante procedimientos almacenados.
+                            </p>
+                        </details>
+                    </div>
+
+                </div>
+            </div>
         </div>
 
-        <!-- Contenido de pestañas -->
-        <div class="p-6 space-y-4 text-sm max-h-[60vh] overflow-y-auto">
-            <!-- Tab 1: Acceso y Registro -->
-            <div id="tab-acceso" class="manual-panel space-y-3">
-                <div class="p-4 rounded-xl bg-white border border-stone-200 flex gap-3.5">
-                    <div class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">1</div>
-                    <div>
-                        <h6 class="font-bold text-stone-900 mb-1">Crear una cuenta nueva</h6>
-                        <p class="text-stone-600 m-0 leading-relaxed">
-                            En la pantalla principal de inicio de sesión, haz clic en <strong>Regístrate aquí</strong>.
-                            Elige un usuario único (mínimo 3 caracteres) y una contraseña (mínimo 4 caracteres).
-                        </p>
-                    </div>
-                </div>
-                <div class="p-4 rounded-xl bg-white border border-stone-200 flex gap-3.5">
-                    <div class="w-8 h-8 shrink-0 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">2</div>
-                    <div>
-                        <h6 class="font-bold text-stone-900 mb-1">Iniciar sesión</h6>
-                        <p class="text-stone-600 m-0 leading-relaxed">
-                            Ingresa tu usuario y contraseña. Puedes usar el ícono del ojo para revisar lo que escribiste antes de pulsar <strong>Entrar al sistema</strong>.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 2: Clientes -->
-            <div id="tab-clientes" class="manual-panel hidden space-y-3">
-                <div class="p-4 rounded-xl bg-white border border-stone-200">
-                    <h6 class="font-bold text-stone-900 mb-1">Consultar y buscar clientes</h6>
-                    <p class="text-stone-600 m-0 leading-relaxed">
-                        Una vez dentro, entra a <strong>Clientes</strong> en la barra superior. Puedes filtrar por número de documento o nombre usando el buscador.
-                    </p>
-                </div>
-                <div class="p-4 rounded-xl bg-white border border-stone-200">
-                    <h6 class="font-bold text-stone-900 mb-1">Registrar, editar y activar/desactivar</h6>
-                    <p class="text-stone-600 m-0 leading-relaxed">
-                        Usa <strong>Nuevo cliente</strong> para agregar comensales, <strong>Editar</strong> para corregir datos y el botón de estado para activar o desactivar un cliente sin perder su historial.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Tab 3: Seguridad y Sesión -->
-            <div id="tab-seguridad" class="manual-panel hidden space-y-3">
-                <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
-                    <h6 class="font-bold text-amber-950 mb-1">Protección automática de rutas</h6>
-                    <p class="text-amber-900/80 m-0 leading-relaxed">
-                        Ninguna persona puede entrar a <strong>Inicio</strong> o <strong>Clientes</strong> escribiendo la dirección directa sin haber iniciado sesión primero; el sistema redirige automáticamente al Login.
-                    </p>
-                </div>
-                <div class="p-4 rounded-xl bg-white border border-stone-200">
-                    <h6 class="font-bold text-stone-900 mb-1">Cómo cerrar sesión</h6>
-                    <p class="text-stone-600 m-0 leading-relaxed">
-                        Al terminar tu turno, haz clic en el botón rojo <strong>Cerrar sesión</strong> en la esquina superior derecha. Tu sesión se cerrará de inmediato y volverás al Login.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Pie del modal -->
-        <div class="px-6 py-3.5 bg-[#f3ede4] border-t border-stone-200 flex items-center justify-between">
-            <span class="text-xs text-stone-500">Presiona <kbd class="px-1.5 py-0.5 rounded bg-white border border-stone-300 text-stone-700 font-semibold">Esc</kbd> para cerrar</span>
+        <!-- Pie del manual -->
+        <div class="px-5 sm:px-6 py-3.5 bg-[#f3ede4] border-t border-stone-200 flex items-center justify-between gap-4 shrink-0">
+            <span class="text-xs text-stone-500 hidden sm:inline">
+                Presiona <kbd class="px-1.5 py-0.5 rounded bg-white border border-stone-300 text-stone-700 font-semibold">Esc</kbd> para cerrar
+            </span>
             <button type="button"
                     onclick="cerrarManual()"
-                    class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition cursor-pointer">
+                    class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition cursor-pointer ml-auto">
                 Entendido
             </button>
         </div>
@@ -126,23 +372,23 @@
 <script>
     function abrirManual() {
         document.getElementById('manualUsuarioModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
     }
+
     function cerrarManual() {
         document.getElementById('manualUsuarioModal').classList.add('hidden');
+        document.body.style.overflow = '';
     }
+
     function cambiarTabManual(tabId) {
         document.querySelectorAll('.manual-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById('tab-' + tabId)?.classList.remove('hidden');
 
         document.querySelectorAll('.manual-tab').forEach(t => {
-            const activo = t.dataset.manualTab === tabId;
-            t.classList.toggle('border-amber-700', activo);
-            t.classList.toggle('text-amber-800', activo);
-            t.classList.toggle('bg-[#faf7f2]', activo);
-            t.classList.toggle('border-transparent', !activo);
-            t.classList.toggle('text-stone-500', !activo);
+            t.classList.toggle('activo', t.dataset.manualTab === tabId);
         });
     }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') cerrarManual();
     });

@@ -1,29 +1,31 @@
 @model Cliente
 
-<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div asp-validation-summary="ModelOnly" class="text-sm text-red-800"></div>
 
-<div class="mb-3">
-    <label asp-for="Documento" class="form-label"></label>
-    <input asp-for="Documento" class="form-control" />
-    <span asp-validation-for="Documento" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Nombres" class="form-label"></label>
-    <input asp-for="Nombres" class="form-control" />
-    <span asp-validation-for="Nombres" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Apellidos" class="form-label"></label>
-    <input asp-for="Apellidos" class="form-control" />
-    <span asp-validation-for="Apellidos" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Telefono" class="form-label"></label>
-    <input asp-for="Telefono" class="form-control" />
-    <span asp-validation-for="Telefono" class="text-danger"></span>
-</div>
-<div class="mb-3">
-    <label asp-for="Correo" class="form-label"></label>
-    <input asp-for="Correo" type="email" class="form-control" />
-    <span asp-validation-for="Correo" class="text-danger"></span>
+<div class="space-y-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:space-y-0">
+    <div>
+        <label asp-for="Documento" class="mb-1.5 block text-sm font-semibold text-stone-800"></label>
+        <input asp-for="Documento" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20" />
+        <span asp-validation-for="Documento" class="mt-1 block text-xs text-red-800"></span>
+    </div>
+    <div>
+        <label asp-for="Nombres" class="mb-1.5 block text-sm font-semibold text-stone-800"></label>
+        <input asp-for="Nombres" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20" />
+        <span asp-validation-for="Nombres" class="mt-1 block text-xs text-red-800"></span>
+    </div>
+    <div>
+        <label asp-for="Apellidos" class="mb-1.5 block text-sm font-semibold text-stone-800"></label>
+        <input asp-for="Apellidos" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20" />
+        <span asp-validation-for="Apellidos" class="mt-1 block text-xs text-red-800"></span>
+    </div>
+    <div>
+        <label asp-for="Telefono" class="mb-1.5 block text-sm font-semibold text-stone-800"></label>
+        <input asp-for="Telefono" type="tel" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20" />
+        <span asp-validation-for="Telefono" class="mt-1 block text-xs text-red-800"></span>
+    </div>
+    <div class="sm:col-span-2">
+        <label asp-for="Correo" class="mb-1.5 block text-sm font-semibold text-stone-800"></label>
+        <input asp-for="Correo" type="email" class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 focus:border-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-700/20" />
+        <span asp-validation-for="Correo" class="mt-1 block text-xs text-red-800"></span>
+    </div>
 </div>

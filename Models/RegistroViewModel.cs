@@ -23,4 +23,11 @@ public class RegistroViewModel
     [Compare("Clave", ErrorMessage = "Las contraseñas no coinciden.")]
     [Display(Name = "Confirmar contraseña")]
     public string ConfirmarClave { get; set; } = string.Empty;
+
+    [Display(Name = "Tipo de cuenta")]
+    public string Rol { get; set; } = "Usuario";
+
+    [DataType(DataType.Password)]
+    [Display(Name = "Código de administrador")]
+    public string? CodigoAdmin { get; set; }
 }

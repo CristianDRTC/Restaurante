@@ -1,0 +1,84 @@
+/* Estilos globales que complementan Tailwind.
+   Se cargan en todas las páginas. */
+
+/* Desplazamiento suave solo si la persona no pidió reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Foco visible y consistente con la paleta ámbar. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* Barra de desplazamiento del manual. */
+.manual-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #c9b79e #f3ede4;
+}
+
+.manual-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.manual-scroll::-webkit-scrollbar-track {
+  background: #f3ede4;
+}
+
+.manual-scroll::-webkit-scrollbar-thumb {
+  background: #c9b79e;
+  border-radius: 999px;
+  border: 2px solid #f3ede4;
+}
+
+.manual-scroll::-webkit-scrollbar-thumb:hover {
+  background: #b09a7c;
+}
+
+/* Las imágenes nunca se salen de su contenedor. */
+img {
+  max-width: 100%;
+}
+
+/* Pestañas del manual de usuario. */
+.manual-tab {
+  text-align: left;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  color: #57534e; /* stone-600 */
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.manual-tab:hover {
+  background-color: rgba(214, 211, 209, 0.55);
+}
+
+.manual-tab.activo {
+  background-color: #b45309; /* amber-700 */
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.manual-tab.activo:hover {
+  background-color: #92400e; /* amber-800 */
+}
+
+/* Acordeón de preguntas frecuentes sin el marcador nativo. */
+details summary {
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary {
+  color: #b45309;
+}
+
+kbd {
+  font-family: inherit;
+}

@@ -30,6 +30,10 @@ build_property._RazorSourceGeneratorDebug =
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
+[/home/cristian/Documentos/Restaurante/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQWRtaW4vSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [/home/cristian/Documentos/Restaurante/Views/Clientes/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQ2xpZW50ZXMvQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -68,6 +72,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [/home/cristian/Documentos/Restaurante/Views/Shared/_FondoAnimado.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19Gb25kb0FuaW1hZG8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[/home/cristian/Documentos/Restaurante/Views/Shared/_FooterRestaurante.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvU2hhcmVkL19Gb290ZXJSZXN0YXVyYW50ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/cristian/Documentos/Restaurante/Views/Shared/_ManualUsuario.cshtml]

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Restaurante.Data;
 using Restaurante.Models;
+using Restaurante.Services;
 
 namespace Restaurante.Controllers;
 
@@ -47,7 +48,7 @@ public class HomeController : Controller
             Categorias = categorias,
             Productos = productos,
             Reserva = reserva,
-            EstaAbierto = DateTime.Now.Hour >= 9 && DateTime.Now.Hour < 22
+            EstaAbierto = HorarioRestaurante.EstaAbierto()
         };
     }
 

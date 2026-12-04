@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Restaurante.Data;
 using Restaurante.Models;
+using Restaurante.Services;
 
 namespace Restaurante.Controllers;
 
@@ -48,7 +49,7 @@ public class AdminController : Controller
             Reservas = reservas,
             Usuarios = usuarios,
             TotalClientes = conteo.FirstOrDefault()?.Total ?? 0,
-            EstaAbierto = DateTime.Now.Hour >= 9 && DateTime.Now.Hour < 22
+            EstaAbierto = HorarioRestaurante.EstaAbierto()
         };
 
         return View(modelo);
